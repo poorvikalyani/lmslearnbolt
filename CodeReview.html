@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Review Reports</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #172033;
+        background: #f3f5f9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        line-height: 1.6;
+      }
+      main {
+        width: min(100% - 2rem, 64rem);
+        margin: 3rem auto;
+      }
+      header,
+      article,
+      .notice {
+        padding: clamp(1rem, 4vw, 2rem);
+        border: 1px solid #cbd5e1;
+        border-radius: 0.75rem;
+        background: white;
+        margin-bottom: 1.25rem;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.25;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      a {
+        color: #174ea6;
+      }
+      a:focus-visible {
+        outline: 3px solid #174ea6;
+        outline-offset: 3px;
+      }
+      code {
+        background: #edf1f7;
+        border-radius: 0.2rem;
+        padding: 0.1rem 0.25rem;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 0.6rem;
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      p,
+      li,
+      dd {
+        overflow-wrap: anywhere;
+      }
+      dt {
+        font-weight: 700;
+      }
+      dd {
+        margin: 0 0 0.75rem;
+      }
+      .status {
+        font-weight: 700;
+      }
+      footer {
+        color: #475569;
+        font-size: 0.9rem;
+      }
+      @media print {
+        :root {
+          background: white;
+        }
+        main {
+          width: 100%;
+          margin: 0;
+        }
+        article {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Code Review Reports</h1>
+        <p>Per-page findings, review history, and verification evidence.</p>
+        <p>
+          Each review states its coverage and limitations. A no-findings result
+          is not release approval.
+        </p>
+      </header>
+      <section aria-labelledby="review-history-heading">
+        <h2 id="review-history-heading">Page review history</h2>
+        <div id="reviews">
+          <article
+            id="activity-98b2cb87e385"
+            aria-labelledby="activity-98b2cb87e385-heading"
+          >
+            <h3 id="activity-98b2cb87e385-heading">
+              Activity - frontend preview
+            </h3>
+            <dl>
+              <dt>Route</dt>
+              <dd><code>#/activity</code></dd>
+              <dt>Reviewed</dt>
+              <dd>
+                <time datetime="2026-12-10T16:08:42+05:30"
+                  >2026-12-10T16:08:42+05:30</time
+                >
+              </dd>
+              <dt>Outcome</dt>
+              <dd class="status">
+                No findings within the reviewed frontend preview scope.
+              </dd>
+              <dt>Snapshot</dt>
+              <dd>
+                No Git revision available. SHA-256 of the ordered reviewed file
+                paths and contents:
+                <code
+                  >98b2cb87e385175b3c324bda5aee7ae952ae97940eff614562bb10f3b4d99896</code
+                >.
+              </dd>
+            </dl>
+            <h4>Scope and requirements</h4>
+            <p>
+              Reviewed the new Activity route, shared navigation, responsive
+              styling, and tests against <code>project-scope.md</code>, the
+              existing Learnbolt design in <code>specs/HomePage.md</code>, and
+              the user's Activity-page request. LMS-03 governs Activity; LMS-01
+              and LMS-02 inform sample wishlist and enrollment behavior.
+              <code>README.md</code> describes the existing frontend-preview
+              boundary.
+            </p>
+            <p>
+              The initial signed-out view exposes no learner records. An
+              explicitly labeled, opt-in sample demonstrates To Do, Completed,
+              Wishlist, first-incomplete lesson outlines, sample completion
+              dates, wishlist removal, free sample enrollment, and paid-access
+              support links. Samples reset on navigation or refresh.
+              Registration remains a preview; this change does not introduce
+              sign-in or a backend.
+            </p>
+            <h4>Reviewed files</h4>
+            <ul>
+              <li><code>src/pages/Activity.jsx</code></li>
+              <li><code>src/App.jsx</code></li>
+              <li><code>src/content.js</code></li>
+              <li><code>src/components/SiteShell.jsx</code></li>
+              <li><code>src/styles.css</code></li>
+              <li><code>tests/activity.spec.js</code></li>
+              <li><code>tests/external-data.spec.js</code></li>
+              <li><code>README.md</code></li>
+            </ul>
+            <h4>Findings</h4>
+            <p>
+              No substantiated actionable defects found in the reviewed
+              implementation. No earlier page reviews or unresolved findings
+              were present. This result is not full-release approval.
+            </p>
+            <h4>Executed checks and evidence</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Check</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">Evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Source inspection</th>
+                  <td>Passed</td>
+                  <td>
+                    Inspected route registration, sample-only state, enrollment
+                    duplicate guard, completion transition, removal focus
+                    recovery, tab keyboard controls, accessible progress labels,
+                    and shared catalog prices.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Lint</th>
+                  <td>Passed</td>
+                  <td>
+                    <code>node node_modules/oxlint/bin/oxlint</code> exited 0.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Production build</th>
+                  <td>Passed</td>
+                  <td>
+                    <code>node node_modules/vite/bin/vite.js build</code> exited
+                    0; 1,754 modules transformed.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Changed-file formatting</th>
+                  <td>Passed</td>
+                  <td>
+                    Prettier checked the eight reviewed files and
+                    <code>CodeReview.html</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Activity behavior</th>
+                  <td>Passed</td>
+                  <td>
+                    <code
+                      >node node_modules/@playwright/test/cli.js test
+                      tests/activity.spec.js --workers=2</code
+                    >: 10 passed. Used installed Chrome with
+                    <code>PLAYWRIGHT_CHANNEL=chrome</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Full regression suite</th>
+                  <td>Passed</td>
+                  <td>
+                    <code>node node_modules/@playwright/test/cli.js test</code>:
+                    26 passed in 43.7 seconds, including Home, catalog,
+                    registration, Contact Us, External Data, and Activity
+                    checks.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Responsive behavior</th>
+                  <td>Passed</td>
+                  <td>
+                    Browser checks at 360, 768, 1024, and 1440 CSS pixels
+                    verified navigation, signed-out and sample states, all three
+                    Activity views, and no document-level horizontal overflow.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Keyboard and accessibility</th>
+                  <td>Passed</td>
+                  <td>
+                    Verified arrow keys, Home/End, tab selection and focus,
+                    completion focus recovery, and zero automated WCAG A/AA
+                    violations in signed-out, sample To Do, expanded lesson
+                    outline, Completed, and Wishlist views.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Visual inspection</th>
+                  <td>Passed</td>
+                  <td>
+                    Inspected full-page sample screenshots at 360 and 1440 CSS
+                    pixels. Yellow dotted hero, sage accents, black borders,
+                    shadows, navigation, tabs, cards, and footer match the
+                    existing design. Local artifacts:
+                    <code>tmp/activity-360.png</code> and
+                    <code>tmp/activity-1440.png</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Backend, account isolation, cross-device persistence
+                  </th>
+                  <td>Not run</td>
+                  <td>
+                    No authentication service, learner APIs, or persistent store
+                    exists in this preview. Sample tests do not establish these
+                    full-release guarantees.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h4>Limitations and follow-up</h4>
+            <ul>
+              <li>
+                Real sign-in, authorized course delivery, operations grants,
+                account-backed wishlist/progress, and persistence across devices
+                remain required for the full LMS release.
+              </li>
+              <li>
+                Sample Start/Resume/Review actions expose lesson outlines only.
+                They do not deliver actual course lessons.
+              </li>
+              <li>
+                Browser checks used installed Google Chrome. Other browsers,
+                manual screen-reader testing, and production deployment were not
+                verified.
+              </li>
+              <li>
+                NVM blocked npm entrypoints with NVM4306 during baseline checks.
+                Equivalent installed project CLIs ran successfully; no NVM trust
+                settings were changed. An existing Vite server on port 4173 was
+                reused.
+              </li>
+            </ul>
+          </article>
+
+          <article id="home-course-ec3ca01bd389" aria-labelledby="home-course-ec3ca01bd389-heading">
+  <h3 id="home-course-ec3ca01bd389-heading">Home page Course section</h3>
+  <dl>
+    <dt>Route</dt><dd><code>/</code> and <code>#/home</code></dd>
+    <dt>Reviewed</dt><dd><time datetime="2026-12-10T16:19:44+05:30">2026-12-10T16:19:44+05:30</time></dd>
+    <dt>Task snapshot</dt><dd>ec3ca01bd389. Task file snapshot used without a Git revision.</dd>
+    <dt>Reviewed files</dt><dd><code>src/pages/Home.jsx</code>, <code>src/styles.css</code>, <code>tests/homepage.spec.js</code>, <code>specs/HomePage.md</code></dd>
+    <dt>Outcome</dt><dd class="status">No findings</dd>
+  </dl>
+  <h4>Requirements and scope</h4>
+  <p>Reviewed the Course section in specs/HomePage.md. The homepage displays MEAN Stack, MERN Stack, and Full Stack. The MEAN Stack control toggles MongoDB, Express.js, Angular, and Node.js. This review covers the existing homepage update and shared styles. LMS-01 supplies discovery context. The named stacks are homepage content in this task.</p>
+  <h4>Findings</h4>
+  <p>No substantiated defects found within the reviewed change. The native button exposes aria-expanded and aria-controls, the collapsed list is hidden, focus remains on the button, and functional state updates support repeated toggles. Source evidence appears in src/pages/Home.jsx, CourseSection, and src/styles.css, home-course selectors.</p>
+  <h4>Executed checks</h4>
+  <ul>
+    <li>Passed ? npm run lint.</li>
+    <li>Passed ? npm run build with Node.js 26.14.0.</li>
+    <li>Passed ? PLAYWRIGHT_CHANNEL=chrome npm test -- homepage.spec.js. All 13 checks passed, including repeated pointer toggles, Enter expansion, Space collapse, retained focus, exact course/subcourse content, and viewport containment at 360, 768, and 1440 CSS pixels.</li>
+    <li>Passed ? automated WCAG A/AA checks for the expanded Course section and existing homepage. Catalog, registration, contact, and navigation regression checks in the same suite also passed.</li>
+    <li>Passed ? visual inspection of expanded section screenshots at 360 and 1440 pixels. Screenshots were captured at all three required widths in tmp/home-course-360.png, tmp/home-course-768.png, and tmp/home-course-1440.png.</li>
+  </ul>
+  <h4>Limitations</h4>
+  <p>Coverage uses installed Google Chrome and automated accessibility analysis. Manual screen-reader testing and other browsers were not run. Full release backend, enrollment, account isolation, and persistence checks are outside this homepage interaction change. Existing review entries are preserved.</p>
+</article>
+
+          <article id="home-selection-slider-4ffc10417568" aria-labelledby="home-selection-slider-4ffc10417568-heading">
+  <h3 id="home-selection-slider-4ffc10417568-heading">Homepage subcourse selection and Bootstrap slider</h3>
+  <dl>
+    <dt>Routes</dt><dd><code>/</code> and <code>#/home</code></dd>
+    <dt>Reviewed</dt><dd><time datetime="2026-12-10T16:33:31+05:30">2026-12-10T16:33:31+05:30</time></dd>
+    <dt>Task snapshot</dt><dd>4ffc10417568. File snapshot used without a Git revision.</dd>
+    <dt>Reviewed files</dt><dd><code>src/pages/Home.jsx</code>, <code>src/components/CourseCarousel.jsx</code>, <code>src/styles.css</code>, <code>tests/homepage.spec.js</code>, <code>specs/HomePage.md</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>README.md</code></dd>
+    <dt>Outcome</dt><dd class="status">No findings</dd>
+  </dl>
+  <p>Follow-up to <a href="#home-course-ec3ca01bd389">the previous homepage Course review</a>. This task updates the existing homepage with selectable MEAN subcourses and a Bootstrap course slider in the hero header. The latest Course requirements in specs/HomePage.md define the scope. LMS-01 provides course discovery context.</p>
+  <h4>Findings and source inspection</h4>
+  <p>No substantiated defects found within the reviewed changes. Source inspection covered src/pages/Home.jsx lines 232-305, src/components/CourseCarousel.jsx, and src/styles.css lines 1228-1385. Subcourse buttons update a single selection, use aria-pressed, expose a check mark and yellow highlight, and update a polite live content region. Collapse and reopen preserve selection during the current visit. Bootstrap Carousel initialization and disposal are managed by a React effect. Manual controls, indicators, keyboard navigation, and wraparound are enabled. The slider starts with MEAN Stack and also includes MERN Stack and Full Stack.</p>
+  <h4>Executed checks</h4>
+  <ul>
+    <li>Passed - npm run build and npm run lint with Node.js 26.14.0.</li>
+    <li>Passed - Prettier checks for CourseCarousel.jsx, styles.css, homepage.spec.js, README.md, package.json, and package-lock.json.</li>
+    <li>Passed - PLAYWRIGHT_CHANNEL=chrome npm test -- homepage.spec.js. All 13 checks passed. At 360, 768, and 1440 CSS pixels, tests exercised previous/next slides, keyboard arrow wraparound, indicator activation, all four subcourse headings, pointer/Enter/Space selection, selected and unselected styles, single selection, expand/collapse, retained focus, and page width containment.</li>
+    <li>Passed - automated WCAG A/AA analysis of the selected Course section and whole homepage. Existing catalog, registration, contact, and navigation regression checks also passed in the same suite.</li>
+    <li>Passed - additional browser checks navigated away and returned through the SPA, then verified that the carousel still advanced at all three widths.</li>
+    <li>Passed - visual inspection of course-slider-360.png, course-slider-1440.png, home-subcourse-360.png, and home-subcourse-1440.png in tmp/. Full homepage and component screenshots were captured at 360, 768, and 1440 pixels.</li>
+    <li>Recovered check failure - the first screenshot helper attempted to use the closed mobile navigation and timed out. The helper was corrected to open the menu, and the full capture and remount checks passed.</li>
+  </ul>
+  <h4>Limitations and decisions</h4>
+  <p>The slider is placed in the homepage hero header below its main content and uses manual rotation. Selecting a subcourse displays the heading requested by the specification. Manual screen-reader use, physical touch gestures, and browsers other than installed Chrome were not verified. Backend enrollment, access, and persistence checks are outside this homepage interaction task. Earlier reports are preserved.</p>
+</article>
+
+          <article id="courses-stack-a97fabe38326" aria-labelledby="courses-stack-a97fabe38326-heading">
+            <h3 id="courses-stack-a97fabe38326-heading">Courses - stack browser and carousel above navigation</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/courses</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-10T17:05:22+05:30">2026-12-10T17:05:22+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>No Git revision used. SHA-256 of ordered reviewed paths and contents <code>a97fabe38326da2ea4b56a170c994d47d0116eaccab29fa65ba88cebab079d15</code>.</dd>
+              <dt>Reviewed files</dt><dd><code>src/components/CourseExplorer.jsx</code>, <code>src/components/CourseCarousel.jsx</code>, <code>src/pages/Modules.jsx</code>, <code>src/pages/Home.jsx</code>, <code>src/App.jsx</code>, <code>src/styles.css</code>, <code>src/content.js</code>, <code>tests/courses.spec.js</code>, <code>tests/homepage.spec.js</code>, <code>specs/HomePage.md</code>, <code>README.md</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>Reviewed the user's request to reflect the MEAN Stack, MERN Stack, and Full Stack changes in the Courses tab and place the Bootstrap carousel above its navigation. The Course requirements in <code>specs/HomePage.md</code> define the expand/collapse and subcourse introduction behavior. LMS-01 supplies course discovery context. This review covers the current course browser, shared explorer extraction, carousel placement, navigation, search, accessible selection, and responsive layout.</p>
+            <p>The three stack cards replace the prior six sample cards in this route. The existing sample catalog and detail routes remain available to Activity links. Prices for the new stack courses are an open catalog decision.</p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects found within the final reviewed changes.</p>
+            <ul>
+              <li>Resolved P2 - <code>src/styles.css:267-281</code>. Moving the Courses header below the carousel exposed the resting Skip to content link because its former negative translation remained inside the viewport. At 360 pixels the visible link overlapped carousel controls. The shared rule now clips the link until focus and reveals it on focus. A reviewer browser check at 360, 768, and 1440 pixels verified the resting clip, focus reveal, and Enter activation to main content. Refreshed screenshots confirm the overlap is gone.</li>
+              <li>Resolved P3 - <code>src/components/CourseExplorer.jsx:66-76</code>. Clearing an empty result previously unmounted the focused Clear search button and left focus on body. The handler now focuses the search input. The reviewer reproduced the earlier behavior and verified the corrected keyboard workflow in Chrome at 360 pixels; the search regression test asserts restored focus.</li>
+            </ul>
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Inspected <code>CourseExplorer.jsx</code> selection state, unique accessible IDs, search filtering, subcourse auto-expansion, stale-content suppression, keyboard button semantics, focus recovery, and live introduction headings. Inspected <code>App.jsx:29-35</code> and <code>App.jsx:94-113</code> for route-specific banner placement, plus <code>styles.css:96-120</code> for the sticky Courses navigation. Legacy detail routing and Activity catalog references remain intact.</td></tr>
+                <tr><th scope="row">Build and lint</th><td>Passed</td><td>The implementation agent executed <code>npm run build</code> and <code>npm run lint</code> successfully during this task. The final skip-link styling correction was additionally inspected and checked in the browser by the reviewer.</td></tr>
+                <tr><th scope="row">Behavior and regression suite</th><td>Passed</td><td>The implementation agent executed <code>PLAYWRIGHT_CHANNEL=chrome npm test -- courses.spec.js homepage.spec.js</code>. All 18 checks passed in 54.3 seconds before the final skip-link correction. Coverage includes stack cards, each subcourse heading, single-selection state, pointer and keyboard expansion, search and empty-result recovery, carousel placement and controls, route entry, mobile navigation, and viewport containment. After the final skip-link CSS correction, the implementation agent ran <code>npm test -- courses.spec.js homepage.spec.js -g &quot;Courses|keyboard users&quot;</code>; all 10 selected checks passed in 30.7 seconds. The reviewer also verified the corrected skip-link behavior separately at all three required widths.</td></tr>
+                <tr><th scope="row">Responsive and visual review</th><td>Passed</td><td>Reviewer captured <code>tmp/courses-top-360.png</code>, <code>tmp/courses-top-768.png</code>, <code>tmp/courses-top-1440.png</code> and corresponding <code>tmp/courses-review-angular-*.png</code> files after the skip-link fix. Visually inspected the 360 and 1440 pixel top views and selected Angular content. The carousel appears above navigation, card typography matches the portal, and the selected subcourse has a yellow highlight and check mark.</td></tr>
+                <tr><th scope="row">Accessibility</th><td>Passed within checked coverage</td><td>The implementation suite includes automated WCAG A/AA analysis for Courses and its expanded selection state. Reviewer independently checked keyboard Clear search focus recovery and skip-link hidden/reveal/activation behavior.</td></tr>
+                <tr><th scope="row">Earlier test failure</th><td>Recovered</td><td>The initial 768 pixel sticky-header assertion ran before scrolling far enough for the header to reach the viewport top. The test now scrolls to the bottom before asserting sticky position. The final 18-check run passed; the failure was attributed to the test setup.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>Browser verification used installed Google Chrome. Manual screen-reader operation, physical touch gestures, and other browsers were not run. This course-content change does not verify LMS-02 enrollment or LMS-03 learner persistence. Stack pricing and launch catalog approval remain open. Registration implementation is reviewed in its own entry.</p>
+          </article>
+
+          <article id="home-explorer-a97fabe38326" aria-labelledby="home-explorer-a97fabe38326-heading">
+            <h3 id="home-explorer-a97fabe38326-heading">Home - shared course explorer extraction</h3>
+            <dl>
+              <dt>Routes</dt><dd><code>/</code> and <code>#/home</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-10T17:05:22+05:30">2026-12-10T17:05:22+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>No Git revision used. SHA-256 of ordered reviewed paths and contents <code>a97fabe38326da2ea4b56a170c994d47d0116eaccab29fa65ba88cebab079d15</code>.</dd>
+              <dt>Reviewed files</dt><dd><code>src/pages/Home.jsx</code>, <code>src/components/CourseExplorer.jsx</code>, <code>src/components/CourseCarousel.jsx</code>, <code>src/App.jsx</code>, <code>src/styles.css</code>, <code>tests/homepage.spec.js</code>, and <code>specs/HomePage.md</code>.</dd>
+            </dl>
+            <p>Follow-up to <a href="#home-selection-slider-4ffc10417568">the prior homepage subcourse and slider review</a>. The shared <code>CourseExplorer</code> replaces the inline homepage Course implementation so Home and the Courses tab render the same three stacks and MEAN subcourse interaction. Requirements derive from the Course section in <code>specs/HomePage.md</code>; LMS-01 supplies discovery context.</p>
+            <h4>Findings and inspected behavior</h4>
+            <p>No unresolved actionable defects found in the extraction. <code>src/pages/Home.jsx:232-244</code> retains the named Course section and renders the shared explorer. The homepage uses level-three course headings under its level-two section heading, while the dedicated Courses view uses level-two card headings. Unique IDs from <code>useId</code> connect the MEAN toggle, its subcourse list, and selected content. The homepage hero retains its Bootstrap carousel; the new above-navigation banner is restricted to the Courses catalog route.</p>
+            <h4>Checks and evidence</h4>
+            <ul>
+              <li>Passed - the implementation agent executed <code>npm test -- courses.spec.js homepage.spec.js</code> with installed Chrome. The combined run passed all 18 checks in 54.3 seconds. Home coverage checks exact stack and subcourse names, all four introduction headings, single-selection styling, repeated expansion and collapse, retained focus, slider controls, keyboard navigation, and page-width containment at 360, 768, and 1440 CSS pixels.</li>
+              <li>Passed - the implementation agent executed <code>npm run build</code> and <code>npm run lint</code>. Existing sample detail and support behavior, navigation, and automated page accessibility checks passed in the targeted regression run.</li>
+              <li>Passed - shared explorer markup and selection styling were visually inspected in the dedicated Courses context at 360 and 1440 pixels. After the final shared skip-link correction, the implementation agent reran the Courses and homepage keyboard checks with 10 passing results in 30.7 seconds. The correction was also verified with browser focus and activation checks at 360, 768, and 1440 pixels, as detailed in <a href="#courses-stack-a97fabe38326">the Courses review</a>.</li>
+            </ul>
+            <h4>Limitations</h4>
+            <p>This review covers the shared component extraction and regression behavior. A fresh full-homepage visual comparison was not performed in this review run. Manual screen-reader checks and browsers other than Chrome were not run. Existing reviews remain as historical evidence for the earlier homepage design.</p>
+          </article>
+
+          <article id="registration-postgres-a7262d2514e0" aria-labelledby="registration-postgres-a7262d2514e0-heading">
+            <h3 id="registration-postgres-a7262d2514e0-heading">Registration - validated PostgreSQL submissions</h3>
+            <dl>
+              <dt>Route and API</dt><dd><code>#/registration</code> and <code>POST /api/registrations</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-10T17:07:52+05:30">2026-12-10T17:07:52+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>No Git revision used. SHA-256 of ordered reviewed paths and contents <code>a7262d2514e05a8af9f237da77af0cf34042fe5ec1c4d0ff15527d91bbb01bd5</code>.</dd>
+              <dt>Reviewed files</dt><dd><code>specs/Registration.md</code>, <code>src/pages/Registration.jsx</code>, <code>src/pages/Registration.css</code>, <code>server/app.js</code>, <code>server/index.js</code>, <code>server/registration-repository.js</code>, <code>scripts/start-local-db.mjs</code>, <code>src/App.jsx</code>, <code>vite.config.js</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>playwright.config.js</code>, <code>tests/registration.spec.js</code>, <code>tests/server/registration.test.js</code>, <code>.gitignore</code>, <code>.env.example</code>, <code>README.md</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>Reviewed the Registration UI and database requirements in <code>specs/Registration.md</code>. The Registration tab collects full name, email, course, and location; validates each field; and uses Submit to persist a record in PostgreSQL. The API initializes <code>public.registration</code> if absent. This task supports the registration data-entry path; LMS-02 remains the reference for the separate enrollment and course-access requirements.</p>
+            <p>The development setup uses a dedicated local PostgreSQL cluster at <code>127.0.0.1:5433</code>, database <code>lms_portal</code>, and table <code>public.registration</code>. Connection credentials are generated into ignored local configuration. They are omitted from this report.</p>
+            <h4>Findings and source inspection</h4>
+            <p>No substantiated actionable defects found within the reviewed registration implementation.</p>
+            <ul>
+              <li><code>src/pages/Registration.jsx:6-43</code> and <code>server/app.js:3-40</code> apply required, trimmed-string, maximum-length, and email-format checks. The API normalizes email casing and rejects invalid input before repository writes.</li>
+              <li><code>src/pages/Registration.jsx:45-133</code> retains entered values after failed saves, uses a synchronous in-flight guard, reuses the submission identifier for retries of the same payload, cancels the request on unmount, and restores focus to the first rejected form field. Labels, invalid-field attributes, descriptions, pending-state feedback, and textual success/error status are present.</li>
+              <li><code>server/registration-repository.js:1-54</code> creates the table, binds user values as query parameters, uses a unique UUID submission identifier, and reads the existing row after a conflicting insert. Matching retries return the saved ID; changed details under the same identifier return a conflict.</li>
+              <li><code>server/app.js:43-96</code> limits JSON request size, returns controlled validation and parse errors, conceals internal database failures, and provides no public registration-list endpoint.</li>
+              <li><code>server/index.js</code>, <code>scripts/start-local-db.mjs</code>, <code>vite.config.js</code>, and package scripts initialize the database before accepting submissions, use local API binding and a development proxy, validate configuration, and provide the combined development entry point. The local helper uses SCRAM authentication and generated credentials. <code>.gitignore</code> excludes local secrets and development database artifacts.</li>
+            </ul>
+            <h4>Executed checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Build, lint, formatting</th><td>Passed</td><td>The implementation agent executed <code>npm run build</code>, <code>npm run lint</code>, and scoped formatting checks successfully after integration.</td></tr>
+                <tr><th scope="row">Registration browser suite</th><td>Passed</td><td>The UI implementation agent ran <code>npm test -- registration.spec.js</code> in installed Chrome. Eight checks passed in 29.9 seconds. Coverage includes all-field validation, trimmed submission, identifier generation, preserved input and retry identity after failure, in-flight duplicate prevention, server validation focus recovery, and responsive/accessibility checks at 360, 768, and 1440 CSS pixels. These browser tests intercept the API.</td></tr>
+                <tr><th scope="row">Server and repository suite</th><td>Passed</td><td>Seven checks passed in <code>tests/server/registration.test.js</code>, run through the Node test runner. Coverage includes validation, oversized fields and bodies, malformed JSON, controlled database errors, public-record-read restrictions, parameter binding, duplicate retries, and changed-payload conflicts. Repository behavior in this suite uses a controlled pool substitute.</td></tr>
+                <tr><th scope="row">Live form-to-database submission</th><td>Passed</td><td>The root implementation agent submitted all four fields from Chrome through Vite on port 4173 and the Express API on port 3001. A database query confirmed the saved row in local PostgreSQL on port 5433, <code>lms_portal.public.registration</code>. The success page was captured in <code>tmp/registration-live-success.png</code>.</td></tr>
+                <tr><th scope="row">Live retries, concurrency, persistence</th><td>Passed</td><td>The root implementation agent verified a matching repeat returned HTTP 200, eight parallel requests using one submission identifier produced one HTTP 201 and seven HTTP 200 responses, and the table contained exactly one matching row. Changed details with that identifier returned HTTP 409. A fresh second PostgreSQL pool read the saved row successfully. Invalid registration input returned HTTP 422. Only temporary verification rows were deleted after these checks.</td></tr>
+                <tr><th scope="row">Local setup and normal entry point</th><td>Passed</td><td>The root implementation agent verified repeated execution of the local setup helper, initialization of the dedicated SCRAM cluster, table creation at API startup, and a fresh combined <code>npm run dev</code> launch serving frontend 4173 and API 3001. A post-restart proxied invalid request returned HTTP 422, and a schema query confirmed registration columns.</td></tr>
+                <tr><th scope="row">Visual review</th><td>Passed</td><td>Registration screenshots were captured at 360, 768, and 1440 pixels. The independent reviewer inspected <code>tmp/registration-360.png</code> and <code>tmp/registration-live-success.png</code>. All four labeled fields, the Submit button, geometric borders, sage accents, and success status fit the portal layout.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations and remaining release work</h4>
+            <p>Live integration evidence was executed and supplied by the root implementation agent; the independent reviewer inspected the source, tests, dependencies/configuration, and saved visual artifacts. Browser checks used installed Chrome. Manual screen-reader testing, other browsers, production deployment, and a PostgreSQL restart-survival test were not run. The fresh-pool read verifies a new database connection can read committed data. The dedicated local cluster on port 5433 is distinct from other local PostgreSQL instances. This change records course registration requests. Sign-in, access grants, learner isolation, and cross-device lesson progress remain separate release work.</p>
+          </article>
+
+          <article id="admissions-dashboard-2bbcf21ed403" aria-labelledby="admissions-dashboard-2bbcf21ed403-heading">
+            <h3 id="admissions-dashboard-2bbcf21ed403-heading">Dashboard - admissions by course and location</h3>
+            <dl>
+              <dt>Route and API</dt><dd><code>#/dashboard</code> and <code>GET /api/dashboard/admissions</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-10T17:59:01+05:30">2026-12-10T17:59:01+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>No Git revision used. SHA-256 of ordered reviewed paths and contents: <code>2bbcf21ed403e6290ad1ed9852449e811c41103ed83bccbf79f4e3f3b830bc70</code>.</dd>
+              <dt>Reviewed files</dt><dd><code>src/App.jsx</code>, <code>src/components/SiteShell.jsx</code>, <code>src/pages/AdmissionsDashboard.jsx</code>, <code>src/pages/AdmissionsDashboard.css</code>, <code>server/app.js</code>, <code>server/registration-repository.js</code>, <code>tests/dashboard.spec.js</code>, <code>tests/server/registration.test.js</code>, <code>specs/HomePage.md</code>, and <code>README.md</code>.</dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>Reviewed the Dashboard section of <code>specs/HomePage.md</code>: a footer link, fresh admission counts from the existing registration table, course and location bar charts sorted by count, total and tied leaders, responsive layout, and loading, empty, error, and retry states. The registration submissions provide this data; LMS-02 enrollment and learner access remain distinct requirements in <code>project-scope.md</code>. This review covers the new route, shared footer link, dashboard presentation, and aggregate read API. Earlier homepage and Registration reports remain in the review history.</p>
+            <h4>Findings</h4>
+            <p>No substantiated actionable defects found within the reviewed dashboard scope.</p>
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Inspected footer navigation and route registration; per-mount Axios GET, abort, retry, input shape checks, sorting, and tied-leader calculation; visible chart titles, category and admissions axis labels, numeric bar labels, and responsive CSS. The API returns only total and grouped counts, uses a single PostgreSQL statement over <code>public.registration</code>, disables response caching, and returns a controlled 503 on read failure.</td></tr>
+                <tr><th scope="row">Build, lint, formatting</th><td>Passed</td><td>The implementation agent executed <code>npm.cmd run build</code>, <code>npm.cmd run lint</code>, and a scoped Prettier check after integration. Vite built 1,769 modules; lint and formatting passed.</td></tr>
+                <tr><th scope="row">Server tests and live API</th><td>Passed</td><td>The implementation agent executed <code>npm.cmd run test:server</code>: 10 of 10 tests passed, including fresh grouped results, safe error handling, one aggregate query, and no exposed registration records. A live API request against the local PostgreSQL database returned 9 admissions in 3 course groups and 3 location groups, with numeric counts and no raw registration records.</td></tr>
+                <tr><th scope="row">Dashboard browser behavior</th><td>Passed</td><td>The implementation agent executed <code>npm.cmd run test -- tests/dashboard.spec.js --workers=1</code> in installed Chrome: 7 of 7 checks passed. Coverage includes keyboard activation of the footer link, delayed loading state, sorted bar labels and tied leaders, empty state, failure and Retry, a fresh GET on revisiting, and automated WCAG A/AA checks at 360, 768, and 1440 CSS pixels. Browser API responses in this suite are controlled test data.</td></tr>
+                <tr><th scope="row">Homepage regression</th><td>Passed</td><td>The implementation agent executed <code>npm test -- homepage.spec.js --workers=1</code> in installed Chrome: 13 of 13 checks passed. This covers the existing Home carousel, course interactions, main navigation, responsive widths, and automated accessibility checks for Home, Courses, Registration, and Contact Us after the shared footer change.</td></tr>
+                <tr><th scope="row">Independent live visual review</th><td>Passed</td><td>The reviewer opened the live dashboard in Chrome and captured <code>tmp/dashboard-review-360.png</code>, <code>tmp/dashboard-review-768.png</code>, and <code>tmp/dashboard-review-1440.png</code>. At all three widths, document scroll width equaled viewport width and two charts rendered. The 360 and 1440 pixel full-page screenshots were visually inspected for readable cards, charts, counts, and the footer link.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>Manual screen-reader use, physical touch, browsers other than Chrome, and production deployment were not tested. The live visual review used existing database rows; the browser revisit test simulated a count change rather than writing a new registration. This dashboard is aggregate reporting, not a verification of LMS-02 enrollment, access grants, or LMS-03 learner persistence. No launch catalog or support workflow approval is implied.</p>
+          </article>
+
+          <article id="lms-login-2a687f1bae6d" aria-labelledby="lms-login-2a687f1bae6d-heading">
+            <h3 id="lms-login-2a687f1bae6d-heading">Log in and first password change</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/login</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T11:57:34+05:30">2026-12-11T11:57:34+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>SHA-256 of the reviewed task files <code>2a687f1bae6d36767b7423925465e5471d7cdbb393280d30012b085e6420b598</code>. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd><code>src/lms/Login.jsx:13</code>, <code>src/lms/AuthProvider.jsx:5</code>, <code>src/components/SiteShell.jsx</code>, <code>server/lms-routes.js:145</code>, <code>server/lms-passwords.js</code>, <code>server/lms-repository.js:89</code>, <code>scripts/setup-admin.mjs</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>LogIn.md and LMS-04 cover email, password, and role validation, session restoration, temporary passwords, and role routing. </p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects were found in this review.</p>
+            
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Reviewed field labels, error associations, focus, the password-change state, the server role check, salted hashes, hashed session tokens, fixed expiry, and the write-request header guard.</td></tr>
+                <tr><th scope="row">Browser and API behavior</th><td>Passed</td><td>Keyboard submission focused the first invalid field. An authentication error kept the email and role. Live PostgreSQL checks verified CLI Admin setup, case-insensitive email, mismatched roles, the required first password change, direct API denial before that change, rate limiting, session expiry, and logout.</td></tr>
+                <tr><th scope="row">Chrome layout and accessibility</th><td>Passed</td><td>At 360, 768, and 1440 CSS pixels the page fit the viewport and axe reported no analyzed WCAG A or AA violations. Screenshots <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/login-360.png">360px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/login-768.png">768px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/login-1440.png">1440px</a>.</td></tr>
+                <tr><th scope="row">Regression checks</th><td>Passed</td><td>Playwright CLI in Chrome with <code>LMS_DB_TESTS=1</code> passed 51 tests. <code>node --test tests/server/registration.test.js</code> passed 10 tests. The local Oxlint CLI, Vite build, and scoped Prettier check passed.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>The test used the local HTTP cookie configuration. Deployment over HTTPS and reverse-proxy forwarding were not exercised. Physical touch, a manual screen reader, and browsers other than Chrome were not tested.</p>
+          </article>
+
+          <article id="lms-student-2a687f1bae6d" aria-labelledby="lms-student-2a687f1bae6d-heading">
+            <h3 id="lms-student-2a687f1bae6d-heading">Student Dashboard</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/student/dashboard</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T11:57:34+05:30">2026-12-11T11:57:34+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>SHA-256 of the reviewed task files <code>2a687f1bae6d36767b7423925465e5471d7cdbb393280d30012b085e6420b598</code>. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd><code>src/lms/Dashboards.jsx:191</code>, <code>src/lms/lms.css</code>, <code>server/lms-routes.js:232</code>, <code>server/lms-repository.js:200</code>, <code>server/lms-repository.js:304</code>, <code>server/lms-schema.sql</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>LogIn.md and LMS-01 through LMS-03 cover the published catalog, enrollment, course assignments, and learner isolation. </p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects were found in this review.</p>
+            
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Reviewed the student-specific query, published course filter, paid enrollment restriction, assignment metadata, and shared enrollment constraint. The mobile table scrolls within its own focusable region.</td></tr>
+                <tr><th scope="row">Browser and API behavior</th><td>Passed</td><td>The live browser enrolled a student from the catalog, showed an assigned paid course awaiting access, and showed access after Admin approval. Concurrent free enrollment and assignment produced one visible course row. A separate student session showed its own empty dashboard. Refresh preserved enrolled and assigned courses.</td></tr>
+                <tr><th scope="row">Chrome layout and accessibility</th><td>Passed</td><td>At 360, 768, and 1440 CSS pixels the page fit the viewport and axe reported no analyzed WCAG A or AA violations. Screenshots <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/student-360.png">360px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/student-768.png">768px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/student-1440.png">1440px</a>.</td></tr>
+                <tr><th scope="row">Regression checks</th><td>Passed</td><td>Playwright CLI in Chrome with <code>LMS_DB_TESTS=1</code> passed 51 tests. <code>node --test tests/server/registration.test.js</code> passed 10 tests. The local Oxlint CLI, Vite build, and scoped Prettier check passed.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>The scope covers access records. Lesson delivery, completion, and persistent wishlist behavior belong to the wider release. Physical touch, a manual screen reader, and browsers other than Chrome were not tested.</p>
+          </article>
+
+          <article id="lms-faculty-2a687f1bae6d" aria-labelledby="lms-faculty-2a687f1bae6d-heading">
+            <h3 id="lms-faculty-2a687f1bae6d-heading">Faculty Dashboard</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/faculty/dashboard</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T11:57:34+05:30">2026-12-11T11:57:34+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>SHA-256 of the reviewed task files <code>2a687f1bae6d36767b7423925465e5471d7cdbb393280d30012b085e6420b598</code>. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd><code>src/lms/Dashboards.jsx:297</code>, <code>src/lms/Forms.jsx:62</code>, <code>server/lms-routes.js:253</code>, <code>server/lms-repository.js:164</code>, <code>server/lms-repository.js:321</code>, <code>server/lms-schema.sql</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>LogIn.md and LMS-02 cover faculty provisioning, roster visibility, and assigning published courses to students on the roster. </p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects were found in this review.</p>
+            
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Reviewed role checks, fixed Student role on provisioning, the roster write transaction, the authorized course and roster joins, and duplicate assignment handling.</td></tr>
+                <tr><th scope="row">Browser and API behavior</th><td>Passed</td><td>Live browser checks submitted an assignment. API checks confirmed new students appeared on the faculty roster after refresh, rejected an off-roster student and an unauthorized course, and returned one new assignment under concurrent requests.</td></tr>
+                <tr><th scope="row">Chrome layout and accessibility</th><td>Passed</td><td>At 360, 768, and 1440 CSS pixels the page fit the viewport and axe reported no analyzed WCAG A or AA violations. Screenshots <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/faculty-360.png">360px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/faculty-768.png">768px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/faculty-1440.png">1440px</a>.</td></tr>
+                <tr><th scope="row">Regression checks</th><td>Passed</td><td>Playwright CLI in Chrome with <code>LMS_DB_TESTS=1</code> passed 51 tests. <code>node --test tests/server/registration.test.js</code> passed 10 tests. The local Oxlint CLI, Vite build, and scoped Prettier check passed.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>The role workflow used temporary test accounts in an isolated PostgreSQL database. Physical touch, a manual screen reader, and browsers other than Chrome were not tested.</p>
+          </article>
+
+          <article id="lms-admin-2a687f1bae6d" aria-labelledby="lms-admin-2a687f1bae6d-heading">
+            <h3 id="lms-admin-2a687f1bae6d-heading">Admin Dashboard</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/admin/dashboard</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T11:57:34+05:30">2026-12-11T11:57:34+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>SHA-256 of the reviewed task files <code>2a687f1bae6d36767b7423925465e5471d7cdbb393280d30012b085e6420b598</code>. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd><code>src/lms/Dashboards.jsx:421</code>, <code>src/lms/Forms.jsx:62</code>, <code>server/lms-routes.js:282</code>, <code>server/lms-repository.js:177</code>, <code>server/lms-repository.js:242</code>, <code>server/lms-schema.sql</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>LogIn.md expands the release scope for provisioning, publishing, linking faculty, granting approved paid access, and resetting passwords. Reviewed LMS-01, LMS-02, and LMS-04. </p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects were found in this review.</p>
+            
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Reviewed server-side role and validation checks, normalized account uniqueness, configured currencies, the publication toggle, approval confirmation, and session revocation.</td></tr>
+                <tr><th scope="row">Browser and API behavior</th><td>Passed</td><td>Live browser checks created a faculty account, dismissed its temporary password, kept the course form inputs after a simulated failed save, then published and unpublished a course. Live API checks verified case-insensitive duplicates, roster and course links, paid grants, and invalidation of the old password and session after reset.</td></tr>
+                <tr><th scope="row">Chrome layout and accessibility</th><td>Passed</td><td>At 360, 768, and 1440 CSS pixels the page fit the viewport and axe reported no analyzed WCAG A or AA violations. Screenshots <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/admin-360.png">360px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/admin-768.png">768px</a>, <a href="tmp/lms-final-results/lms-PostgreSQL-backed-logi-4c535-urse-access-across-sessions/admin-1440.png">1440px</a>.</td></tr>
+                <tr><th scope="row">Regression checks</th><td>Passed</td><td>Playwright CLI in Chrome with <code>LMS_DB_TESTS=1</code> passed 51 tests. <code>node --test tests/server/registration.test.js</code> passed 10 tests. The local Oxlint CLI, Vite build, and scoped Prettier check passed.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>Production catalog, currency approvals, and the support team?s external approval process were outside this verification. Physical touch, a manual screen reader, and browsers other than Chrome were not tested.</p>
+          </article>
+
+          <article id="lms-published-courses-2a687f1bae6d" aria-labelledby="lms-published-courses-2a687f1bae6d-heading">
+            <h3 id="lms-published-courses-2a687f1bae6d-heading">Courses published catalog integration</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/courses</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T11:57:34+05:30">2026-12-11T11:57:34+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>SHA-256 of the reviewed task files <code>2a687f1bae6d36767b7423925465e5471d7cdbb393280d30012b085e6420b598</code>. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd><code>src/pages/Modules.jsx:6</code>, <code>src/lms/Dashboards.jsx:85</code>, <code>server/lms-routes.js:225</code>, <code>server/lms-repository.js:193</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>LogIn.md and LMS-01 through LMS-02 cover server-backed published courses, pricing, and the path to free enrollment or paid support. <a href="#courses-stack-a97fabe38326">Previous review</a>.</p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects were found in this review.</p>
+            
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Reviewed the public catalog query, loading and retry presentation, free or paid labels, and dashboard and support links.</td></tr>
+                <tr><th scope="row">Browser and API behavior</th><td>Passed</td><td>Live Chrome browsing listed a published course and excluded a draft. Existing Courses tests passed for layout at 360, 768, and 1440 pixels, stack search, and automated accessibility. The student workflow verified the same paid price in the dashboard catalog.</td></tr>
+                
+                <tr><th scope="row">Regression checks</th><td>Passed</td><td>Playwright CLI in Chrome with <code>LMS_DB_TESTS=1</code> passed 51 tests. <code>node --test tests/server/registration.test.js</code> passed 10 tests. The local Oxlint CLI, Vite build, and scoped Prettier check passed.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>The existing stack browser and the newly published course list display their respective content. Launch pricing requires approval. Physical touch, a manual screen reader, and browsers other than Chrome were not tested.</p>
+          </article>
+
+          <article id="lms-student-activity-2a687f1bae6d" aria-labelledby="lms-student-activity-2a687f1bae6d-heading">
+            <h3 id="lms-student-activity-2a687f1bae6d-heading">Activity integration for signed-in students</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/activity</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T11:57:34+05:30">2026-12-11T11:57:34+05:30</time></dd>
+              <dt>Outcome</dt><dd class="status">No findings</dd>
+              <dt>Task snapshot</dt><dd>SHA-256 of the reviewed task files <code>2a687f1bae6d36767b7423925465e5471d7cdbb393280d30012b085e6420b598</code>. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd><code>src/App.jsx:33</code>, <code>src/pages/Activity.jsx:200</code>, <code>src/lms/Dashboards.jsx:286</code>, <code>server/lms-repository.js:200</code>, <code>tests/activity.spec.js:26</code></dd>
+            </dl>
+            <h4>Requirements and scope</h4>
+            <p>LogIn.md and LMS-03 cover showing the student?s stored enrollments and assignments and retaining the opt-in guest preview. <a href="#activity-98b2cb87e385">Previous review</a>.</p>
+            <h4>Findings</h4>
+            <p>No unresolved actionable defects were found in this review.</p>
+            <p>Resolved P3 compatibility finding. The initial wording replacement in src/pages/Activity.jsx removed the signed-in learner explanation that tests/activity.spec.js:27 expected. Restoring the explanation kept the new login action and all four viewport checks passed on rerun.</p>
+            <h4>Checks and evidence</h4>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Source inspection</th><td>Passed</td><td>Reviewed the account gate, login link, per-student data query, and reuse of the course table.</td></tr>
+                <tr><th scope="row">Browser and API behavior</th><td>Passed</td><td>Live Chrome navigation displayed an approved paid course in the signed-in student?s Activity. The final Activity suite passed all four viewport checks, keyboard tab navigation, the sample transitions, and the automated accessibility checks.</td></tr>
+                
+                <tr><th scope="row">Regression checks</th><td>Passed</td><td>Playwright CLI in Chrome with <code>LMS_DB_TESTS=1</code> passed 51 tests. <code>node --test tests/server/registration.test.js</code> passed 10 tests. The local Oxlint CLI, Vite build, and scoped Prettier check passed.</td></tr>
+              </tbody>
+            </table>
+            <h4>Limitations</h4>
+            <p>Live Activity review covers stored courses. The sample preview continues to demonstrate lesson progression, completion, and wishlist behavior. Physical touch, a manual screen reader, and browsers other than Chrome were not tested.</p>
+          </article>
+
+          <article id="chatbot-local-widget-20261211" aria-labelledby="chatbot-local-widget-20261211-heading">
+            <h3 id="chatbot-local-widget-20261211-heading">Chatbot widget with local PDF answers</h3>
+            <dl>
+              <dt>Route</dt><dd><code>#/home and shared site shell</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T15:30:14+05:30">2026-12-11T15:30:14+05:30</time></dd>
+              <dt>Outcome</dt><dd> No findings </dd>
+              <dt>Task snapshot</dt><dd>Local chatbot configuration for December 11, 2026. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd>src/App.jsx, src/components/PdfChatbot.jsx, src/components/PdfChatbot.css, tests/chatbot.spec.js, specs/ChatBot.md</dd>
+            </dl>
+            <h4>Requirements and scope</h4><p>Reviewed the shared chatbot against the source, citation, fallback, keyboard, and layout requirements in ChatBot.md.</p>
+            <h4>Findings</h4><p>No unresolved findings in the reviewed widget.</p>
+            <h4>Checks and evidence</h4><p>Passed four Chrome and Playwright checks for citations, recovery after a simulated failure, keyboard focus, layouts, and axe at 360, 768, and 1440 pixels. Passed real browser checks at the same widths for a PDF answer, the link to page 2, the exact personal-question fallback, and Escape focus return. Screenshots <a href="tmp/chatbot-local-360.png">360px</a>, <a href="tmp/chatbot-local-768.png">768px</a>, <a href="tmp/chatbot-local-1440.png">1440px</a>.</p>
+            <h4>Limitations</h4><p>The real browser workflow used the home page and its shared shell. Browser automation used Chrome.</p>
+          </article>
+
+          <article id="chatbot-local-ask-20261211" aria-labelledby="chatbot-local-ask-20261211-heading">
+            <h3 id="chatbot-local-ask-20261211-heading">Chatbot answer endpoint</h3>
+            <dl>
+              <dt>Route</dt><dd><code>POST /api/chatbot/ask</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T15:30:14+05:30">2026-12-11T15:30:14+05:30</time></dd>
+              <dt>Outcome</dt><dd> No findings </dd>
+              <dt>Task snapshot</dt><dd>Local chatbot configuration for December 11, 2026. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd>server/app.js, server/chatbot.js, server/chatbot-local.js, server/chatbot-pdf-reader.js, tests/server/chatbot.test.js, package-lock.json</dd>
+            </dl>
+            <h4>Requirements and scope</h4><p>Reviewed the PDF-only answer contract for LMS-01 through LMS-05 and the default mode without a model key.</p>
+            <h4>Findings</h4><p>Resolved P1 access blocker at server/chatbot.js:152. Visitors without an OpenAI project previously could receive only a service error for supported questions. Local matching now answers supported questions through MCP. The prior PDF connector with audit findings was replaced.</p>
+            <h4>Checks and evidence</h4><p>Passed real server tests covering LMS-01 through LMS-05, illustrative pricing, the fixed PDF read over MCP, and the exact fallback for personal and unrelated questions. The install audit reported zero vulnerabilities. Build, scoped formatting, and the delegated Oxlint check passed.</p>
+            <h4>Limitations</h4><p>Local mode covers documented question patterns. Optional OpenAI mode was outside the live verification.</p>
+          </article>
+
+          <article id="chatbot-local-source-20261211" aria-labelledby="chatbot-local-source-20261211-heading">
+            <h3 id="chatbot-local-source-20261211-heading">Chatbot PDF source endpoint</h3>
+            <dl>
+              <dt>Route</dt><dd><code>GET /api/chatbot/source</code></dd>
+              <dt>Reviewed</dt><dd><time datetime="2026-12-11T15:30:14+05:30">2026-12-11T15:30:14+05:30</time></dd>
+              <dt>Outcome</dt><dd> No findings </dd>
+              <dt>Task snapshot</dt><dd>Local chatbot configuration for December 11, 2026. No Git revision was available.</dd>
+              <dt>Reviewed files</dt><dd>server/app.js, server/chatbot.js, src/components/PdfChatbot.jsx, tests/server/chatbot.test.js</dd>
+            </dl>
+            <h4>Requirements and scope</h4><p>Reviewed delivery of the same PDF that supplies the page cited by the chatbot.</p>
+            <h4>Findings</h4><p>No unresolved findings in the reviewed source endpoint.</p>
+            <h4>Checks and evidence</h4><p>Passed byte-for-byte PDF verification and content type check. The running site returned HTTP 200 and the expected 49,882 bytes. The real browser answer linked to page 2 of the PDF.</p>
+            <h4>Limitations</h4><p>The tests verified the page fragment and served file bytes. Native PDF reader navigation was outside the automated checks.</p>
+          </article>
+
+          <!-- review:entries -->
+        </div>
+      </section>
+      <footer>
+        Reports preserve earlier reviews and distinguish source inspection from
+        executed checks.
+      </footer>
+    </main>
+  </body>
+</html>

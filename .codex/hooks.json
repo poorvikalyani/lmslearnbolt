@@ -1,0 +1,28 @@
+{
+  "description": "LMS code quality lifecycle",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path');let d=process.cwd();while(!fs.existsSync(p.join(d,'.codex','hooks.json'))||!fs.existsSync(p.join(d,'hooks','code-quality','run.mjs'))){const parent=p.dirname(d);if(parent===d)throw Error('LMS hook root not found');d=parent;}import(require('node:url').pathToFileURL(p.join(d,'hooks','code-quality','run.mjs')).href).then(m=>console.log(JSON.stringify(m.runCodexHook())));\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('node:fs'),p=require('node:path');let d=process.cwd();while(!fs.existsSync(p.join(d,'.codex','hooks.json'))||!fs.existsSync(p.join(d,'hooks','code-quality','run.mjs'))){const parent=p.dirname(d);if(parent===d)throw Error('LMS hook root not found');d=parent;}import(require('node:url').pathToFileURL(p.join(d,'hooks','code-quality','run.mjs')).href).then(m=>console.log(JSON.stringify(m.runCodexHook())));\"",
+            "statusMessage": "Checking LMS code quality",
+            "timeout": 150
+          }
+        ]
+      }
+    ]
+  }
+}

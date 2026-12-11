@@ -1,0 +1,6 @@
+AGENTS.md
+project-scope.md
+tmp/
+dist/
+playwright-report/
+test-results/

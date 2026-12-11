@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LMS Code Quality</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+        color: #172033;
+        background: #f8fafc;
+        font:
+          1rem / 1.6 system-ui,
+          sans-serif;
+      }
+
+      article {
+        margin-block: 1.5rem;
+        padding: 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        background: #fff;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.25;
+      }
+
+      h2 {
+        margin-block-start: 0;
+      }
+
+      dt {
+        margin-block-start: 0.5rem;
+        font-weight: 600;
+      }
+
+      dd {
+        margin-inline-start: 0;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>LMS Code Quality</h1>
+      <p>
+        Quality Checker records Oxlint results for each new LMS page or route
+        before handoff.
+      </p>
+
+      <article aria-labelledby="frontend-baseline">
+        <h2 id="frontend-baseline">Frontend baseline</h2>
+        <dl>
+          <dt>Date</dt>
+          <dd><time datetime="2026-12-11">December 11, 2026</time></dd>
+          <dt>Scope</dt>
+          <dd>
+            Existing frontend under <code>src</code> (19 files, 104 rules)
+          </dd>
+          <dt>Outcome</dt>
+          <dd><strong>Passed</strong> with zero errors and zero warnings.</dd>
+          <dt>Command</dt>
+          <dd>
+            <code>node node_modules/oxlint/bin/oxlint --format json src</code>
+          </dd>
+          <dt>Exit code</dt>
+          <dd>0</dd>
+          <dt>Linter</dt>
+          <dd>Oxlint 1.97.0 with the repository configuration</dd>
+        </dl>
+        <p>
+          The local NVM trust check blocked npm, so Quality Checker ran the
+          installed linter directly.
+        </p>
+      </article>
+
+      <article aria-labelledby="chatbot-widget-lint">
+        <h2 id="chatbot-widget-lint">Shared chatbot widget</h2>
+        <dl>
+          <dt>Date</dt>
+          <dd><time datetime="2026-12-11">December 11, 2026</time></dd>
+          <dt>Route</dt>
+          <dd><code>#/home</code></dd>
+          <dt>Checked paths for this route</dt>
+          <dd><code>src/App.jsx</code>, <code>src/components/PdfChatbot.jsx</code>, <code>tests/chatbot.spec.js</code></dd>
+          <dt>Command</dt>
+          <dd><code>node node_modules/oxlint/bin/oxlint --format json src/App.jsx src/components/PdfChatbot.jsx server/app.js server/index.js server/chatbot.js server/chatbot-local.js server/chatbot-pdf-reader.js tests/chatbot.spec.js tests/server/chatbot.test.js</code></dd>
+          <dt>Exit code</dt>
+          <dd>0</dd>
+          <dt>Outcome</dt>
+          <dd><strong>Passed</strong> with zero errors and zero warnings.</dd>
+          <dt>Linter</dt>
+          <dd>Oxlint 1.97.0 with the repository configuration</dd>
+        </dl>
+        <p>The shared run covered all nine requested files and used 104 rules. The local NVM trust check blocked npm, so Quality Checker ran the installed linter directly.</p>
+        <p>The same widget appears on the other LMS pages through the shared shell. Oxlint covers JavaScript and JSX. Stylesheet checks are outside its scope.</p>
+      </article>
+
+      <article aria-labelledby="chatbot-ask-lint">
+        <h2 id="chatbot-ask-lint">Chatbot answer endpoint</h2>
+        <dl>
+          <dt>Date</dt>
+          <dd><time datetime="2026-12-11">December 11, 2026</time></dd>
+          <dt>Route</dt>
+          <dd><code>POST /api/chatbot/ask</code></dd>
+          <dt>Checked paths for this route</dt>
+          <dd><code>server/app.js</code>, <code>server/index.js</code>, <code>server/chatbot.js</code>, <code>server/chatbot-local.js</code>, <code>server/chatbot-pdf-reader.js</code>, <code>tests/server/chatbot.test.js</code></dd>
+          <dt>Command</dt>
+          <dd><code>node node_modules/oxlint/bin/oxlint --format json src/App.jsx src/components/PdfChatbot.jsx server/app.js server/index.js server/chatbot.js server/chatbot-local.js server/chatbot-pdf-reader.js tests/chatbot.spec.js tests/server/chatbot.test.js</code></dd>
+          <dt>Exit code</dt>
+          <dd>0</dd>
+          <dt>Outcome</dt>
+          <dd><strong>Passed</strong> with zero errors and zero warnings.</dd>
+          <dt>Linter</dt>
+          <dd>Oxlint 1.97.0 with the repository configuration</dd>
+        </dl>
+        <p>The shared run covered all nine requested files and used 104 rules. The local NVM trust check blocked npm, so Quality Checker ran the installed linter directly.</p>
+        <p>The checked paths include the Express route, local matching, and the MCP PDF reader.</p>
+      </article>
+
+      <article aria-labelledby="chatbot-source-lint">
+        <h2 id="chatbot-source-lint">Chatbot source endpoint</h2>
+        <dl>
+          <dt>Date</dt>
+          <dd><time datetime="2026-12-11">December 11, 2026</time></dd>
+          <dt>Route</dt>
+          <dd><code>GET /api/chatbot/source</code></dd>
+          <dt>Checked paths for this route</dt>
+          <dd><code>server/app.js</code>, <code>server/index.js</code>, <code>server/chatbot.js</code>, <code>tests/server/chatbot.test.js</code></dd>
+          <dt>Command</dt>
+          <dd><code>node node_modules/oxlint/bin/oxlint --format json src/App.jsx src/components/PdfChatbot.jsx server/app.js server/index.js server/chatbot.js server/chatbot-local.js server/chatbot-pdf-reader.js tests/chatbot.spec.js tests/server/chatbot.test.js</code></dd>
+          <dt>Exit code</dt>
+          <dd>0</dd>
+          <dt>Outcome</dt>
+          <dd><strong>Passed</strong> with zero errors and zero warnings.</dd>
+          <dt>Linter</dt>
+          <dd>Oxlint 1.97.0 with the repository configuration</dd>
+        </dl>
+        <p>The shared run covered all nine requested files and used 104 rules. The local NVM trust check blocked npm, so Quality Checker ran the installed linter directly.</p>
+        <p>The checked paths include the Express route and its PDF response test.</p>
+      </article>
+    </main>
+  </body>
+</html>

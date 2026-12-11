@@ -1,0 +1,230 @@
+.lms-login {
+  background-color: var(--yellow);
+  min-height: 65vh;
+  padding-block: clamp(42px, 8vw, 112px);
+  border-bottom: var(--line);
+}
+
+.lms-login-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  gap: clamp(28px, 7vw, 105px);
+  max-width: 1120px;
+}
+
+.lms-login-intro h1 {
+  margin-block: 14px 10px;
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  line-height: 0.97;
+}
+
+.lms-login-intro p {
+  max-width: 32ch;
+  font-size: 1.125rem;
+}
+.lms-login-card {
+  background: var(--white);
+  display: grid;
+  gap: 18px;
+}
+
+.lms-form,
+.lms-field,
+.lms-dashboard-body {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+
+.lms-dashboard-body {
+  gap: 24px;
+}
+.lms-field {
+  gap: 6px;
+}
+.lms-field label {
+  font-weight: 800;
+}
+
+.lms-field :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+
+.lms-field :is(select, textarea):focus-visible,
+.lms-table-wrap:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+.lms-field [aria-invalid="true"] {
+  border-color: #9a1528;
+}
+.lms-check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+.lms-check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--charcoal);
+}
+.lms-form .button,
+.lms-dashboard-body > .button {
+  justify-self: start;
+}
+.lms-form .button:disabled,
+.lms-course .button:disabled,
+.lms-table .button:disabled {
+  opacity: 0.66;
+  cursor: default;
+}
+.lms-error {
+  color: #94192a;
+  font-weight: 800;
+}
+.lms-notice {
+  overflow-wrap: anywhere;
+}
+.lms-data-status {
+  margin-bottom: 12px;
+}
+.lms-data-status .button {
+  margin-top: 8px;
+}
+.lms-route-status {
+  padding-block: 48px;
+}
+
+.lms-credential {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--yellow);
+}
+
+.lms-credential code {
+  font-size: 1rem;
+  user-select: all;
+}
+.lms-credential .button {
+  justify-self: start;
+}
+.lms-dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.lms-dashboard-heading .feature-icon {
+  margin-bottom: 14px;
+}
+.lms-dashboard-heading h1 {
+  overflow-wrap: anywhere;
+}
+.lms-dashboard-heading p {
+  overflow-wrap: anywhere;
+}
+
+.lms-panel-grid,
+.lms-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.lms-panel {
+  min-width: 0;
+}
+.lms-panel h2 {
+  margin-bottom: 10px;
+}
+.lms-panel > p {
+  margin-bottom: 10px;
+}
+.lms-panel .lms-notice:not(:empty),
+.lms-panel form + .lms-notice + .lms-error {
+  margin-top: 12px;
+}
+.lms-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lms-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.lms-table :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid #c8cecc;
+  min-width: 108px;
+  overflow-wrap: anywhere;
+}
+.lms-table thead th {
+  background: var(--sage);
+}
+.lms-table .button {
+  min-height: 38px;
+}
+.lms-status-tag {
+  display: inline-block;
+  background: var(--sage);
+  padding: 3px 8px;
+  border: 1px solid var(--black);
+  border-radius: 5px;
+  font-weight: 800;
+}
+.lms-status-awaiting {
+  background: var(--yellow);
+}
+.lms-catalog h2 {
+  margin-bottom: 12px;
+}
+.lms-catalog-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  margin-top: 14px;
+}
+.lms-course {
+  overflow-wrap: anywhere;
+}
+.lms-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+}
+.lms-course p {
+  margin: 8px 0 16px;
+}
+.lms-public-catalog {
+  padding-top: 0;
+}
+.lms-activity h1 {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+}
+
+@media (max-width: 720px) {
+  .lms-login-inner,
+  .lms-panel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lms-table :is(th, td) {
+    padding-inline: 8px;
+  }
+}
